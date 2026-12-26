@@ -6,7 +6,7 @@
 <style>
 :root{--ac:#fe4902;--ink:#333;--mut:#6b6b6b;--card:#ffffffe8;--line:#dbdbdb;--bg:#fdfeff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);min-height:100vh;color:var(--ink);font:15px/1.5 "Lucida Sans","Segoe UI",sans-serif}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(#3332 1px,transparent 1.5px) 0 0/22px 22px,radial-gradient(60vmax at 0% 0%,#0dd1f255,transparent 70%),radial-gradient(55vmax at 100% 20%,#ff983055,transparent 70%),radial-gradient(70vmax at 40% 110%,#fe490233,transparent 70%),linear-gradient(160deg,#fdfeff,#eef3f8)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(#04679a26 1px,transparent 1.5px) 0 0/22px 22px,radial-gradient(60vmax at 100% 0%,#ff983040,transparent 65%),radial-gradient(80vmax at 0% 30%,#0dd1f280,transparent 70%),radial-gradient(90vmax at 80% 110%,#18a8ec99,transparent 70%),linear-gradient(170deg,#f2fbff,#bfe7fc 55%,#8fd6fa)}
 .wrap{max-width:900px;margin:auto;padding:16px}
 .card{background:var(--card);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 28px #0000001f;padding:16px;margin-bottom:14px}
 header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;border-top:4px solid var(--ac)}
@@ -31,10 +31,17 @@ summary::before{background-image:url(images/folder-regular-lar.png)}details[open
 summary small{margin-left:auto;background:#fe49021f;color:var(--ac);border-radius:99px;padding:0 9px;font-weight:700}
 [hidden]{display:none!important}
 footer{text-align:center;font-size:12px;color:var(--mut)}footer a{margin:0 8px;color:var(--ac)}footer p{margin:4px}
+body{font-size:14px}.wrap{max-width:880px;padding:10px}.card{padding:12px;margin-bottom:10px;border-radius:12px}header.card{padding:6px 14px}
+h1{font-size:24px}.logo{width:40px;height:40px}.head{animation:hop 2.4s ease-in-out infinite}.arm{animation:wave 2.4s ease-in-out infinite}
+@keyframes hop{0%,60%,100%{transform:translateY(0)}75%{transform:translateY(-38px)}}@keyframes wave{0%,60%,100%{transform:translateY(0)}78%{transform:translateY(-16px)}}
+@media(prefers-reduced-motion:reduce){.head,.arm{animation:none}}
+button{padding:3px 14px}.cols{margin-top:8px;gap:10px}.cols li a{padding:1px 8px}h2{margin:-12px -12px 10px;padding:6px 12px;border-radius:11px 11px 0 0;font-size:14px}
+.tools{margin:-10px -12px 0;padding:8px 12px;gap:8px}#q{padding:6px 14px}.tools>button{width:36px;padding:0;font-size:20px}.view{padding:2px 10px}
+#tree{margin-top:6px}summary,#tree li>a,#tree li>span{padding:2px 8px}#tree ul li::after{top:13px}#tree ul li:last-child::before{height:15px}footer.card{padding:8px}footer p{margin:1px}
 </style>
 </head>
 <body><div class="wrap">
-<header class="card"><h1><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22218%20214%20590%20590%22%3E%3Ccircle%20cx%3D%22514%22%20cy%3D%22306%22%20r%3D%2285%22%20fill%3D%22%230dd1f2%22/%3E%3Cpath%20fill%3D%22%230dd1f2%22%20d%3D%22M258%20419h205v95H258z%22/%3E%3Cpath%20fill%3D%22%23ff9830%22%20d%3D%22M462%20419h306v94H564v284H258v-95h204z%22/%3E%3C/svg%3E" alt="">ITSuporte<svg class="gears" viewBox="0 0 64 56" aria-hidden="true"><g transform="translate(22 22)" fill="none" stroke="#0dd1f2"><g class="g1"><circle r="13" stroke-width="7.15"/><circle r="17.55" stroke-width="5.2" pathLength="16" stroke-dasharray="1.1 .9"/></g></g><g transform="translate(47 40)" fill="none" stroke="#ff9830"><g class="g2"><circle r="8.5" stroke-width="4.675000000000001"/><circle r="11.475000000000001" stroke-width="3.4000000000000004" pathLength="16" stroke-dasharray="1.1 .9"/></g></g></svg></h1></header>
+<header class="card"><h1><svg class="logo" viewBox="218 214 590 590" aria-hidden="true"><circle class="head" cx="514" cy="306" r="85" fill="#0dd1f2"/><path class="arm" fill="#0dd1f2" d="M258 419h205v95H258z"/><path fill="#ff9830" d="M462 419h306v94H564v284H258v-95h204z"/></svg>ITSuporte</h1></header>
 <section class="card"><nav id="tabs" role="tablist"></nav><div id="links">A carregar…</div></section>
 <section class="card"><h2>Programas Diversos<span id="count"></span></h2><div class="tools"><input id="q" type="search" placeholder="Pesquisar ferramentas…" aria-label="Pesquisar ferramentas"><button id="open" title="Abrir tudo" aria-label="Abrir tudo">+</button><button id="close" title="Fechar tudo" aria-label="Fechar tudo">−</button><div class="view"><svg viewBox="0 0 24 24"><path d="M2 9h7v6H2zm13-7h7v6h-7zm0 14h7v6h-7zM9 11h2V4h4v2h-2v12h2v2h-4v-7H9z"/></svg><button id="mode" role="switch" aria-checked="false" aria-label="Vista em colunas"></button><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 3h5v18H4zm11 0h5v18h-5z"/></svg></div></div><ul id="tree"><li>A carregar…</li></ul></section>
 <footer class="card"><p>
@@ -60,11 +67,11 @@ async function menu(){
     const btn=el("button",doc.querySelector(`a[href="#${tab.id}"]`)?.textContent||tab.id),pane=el("div"),cols={};
     pane.className="pane cols";pane.hidden=!!i;btn.setAttribute("role","tab");btn.setAttribute("aria-selected",!i);
     btn.onclick=()=>{document.querySelectorAll(".pane").forEach(p=>p.hidden=p!==pane);[...$("#tabs").children].forEach(b=>b.setAttribute("aria-selected",b===btn))};
-    const heads={};
+    let last="Outros";
     tab.querySelectorAll(":scope > div").forEach(d=>{
-      const c=d.className,h=d.querySelector("h4")?.textContent.trim();if(h)heads[c]=h;
+      const h=d.querySelector("h4")?.textContent.trim();if(h&&h!==".")last=h;
       d.querySelectorAll("a[href]").forEach(x=>{const t=x.textContent.trim(),r=x.getAttribute("href");if(!t||!r)return;
-        const k=heads[c]||"Outros";
+        const k=last;
         if(!cols[k]){const g=el("div");g.append(el("h3",k),cols[k]=el("ul"));pane.append(g)}
         const li=el("li");li.append(link(t,r,x.getAttribute("target"),base));cols[k].append(li)});
     });
