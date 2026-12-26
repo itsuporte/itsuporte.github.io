@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ITSuporte</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22218%20214%20590%20590%22%3E%3Ccircle%20cx%3D%22514%22%20cy%3D%22306%22%20r%3D%2285%22%20fill%3D%22%230dd1f2%22/%3E%3Cpath%20fill%3D%22%230dd1f2%22%20d%3D%22M258%20419h205v95H258z%22/%3E%3Cpath%20fill%3D%22%23ff9830%22%20d%3D%22M462%20419h306v94H564v284H258v-95h204z%22/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap">
 <style>
 :root{--ac:#fe4902;--ink:#333;--mut:#6b6b6b;--card:#ffffffe8;--line:#dbdbdb;--bg:#fdfeff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);min-height:100vh;color:var(--ink);font:15px/1.5 "Lucida Sans","Segoe UI",sans-serif}
@@ -60,13 +60,21 @@ h1{margin:0;gap:14px;text-shadow:none;letter-spacing:.5px;font:800 30px/1 "Segoe
 #links{display:grid;min-height:122px;align-content:start}#links>.pane{grid-area:1/1;align-content:start}#links>.pane[hidden]{display:grid!important;visibility:hidden}
 .logo{width:48px;height:48px;padding:0;background:none;border-radius:0;box-shadow:none;filter:drop-shadow(2px 3px 3px #00000059)}
 h1{font:800 29px/1.2 Orbitron,"Cascadia Code",Consolas,monospace;letter-spacing:2px}.name{filter:drop-shadow(2px 3px 2px #0000004d)}
+body,h1,button,input{font-family:"JetBrains Mono","Cascadia Code",Consolas,monospace}
+h1{font-size:28px;letter-spacing:0}.name{animation:none;background:none;-webkit-text-fill-color:currentColor;color:#263442}.name b{-webkit-text-fill-color:#f5821f}
+#tabs button,.tools>button,.view{background:transparent;box-shadow:0 3px 8px #00000030;border-color:var(--line)}
+#tabs button[aria-selected=true]{background:transparent;border-color:#ff9830;color:#b84310;box-shadow:0 3px 10px #ff983066}
+.tools{background:transparent;margin-top:-4px}
+.head,.arm,.body{animation:none}.logo{animation:glitch 4s steps(1) infinite}
+@keyframes glitch{0%,86%,100%{transform:none;filter:drop-shadow(2px 3px 3px #00000059)}88%{transform:translateX(-3px) skewX(12deg);filter:drop-shadow(5px 0 0 #0dd1f2) drop-shadow(-5px 0 0 #ff3d6e)}90%{transform:translateX(3px);filter:drop-shadow(-4px 0 0 #0dd1f2) drop-shadow(4px 0 0 #ff3d6e);clip-path:inset(20% -20% 35% -20%)}92%{transform:skewX(-10deg);filter:drop-shadow(3px 2px 0 #0dd1f2)}94%{transform:translateY(2px);clip-path:inset(55% -20% 0 -20%)}96%{transform:none;clip-path:none}}
+@media(prefers-reduced-motion:reduce){.logo{animation:none}}
 </style>
 </head>
 <body><div class="wrap">
 <header class="card"><h1><svg class="logo" viewBox="218 214 590 590" aria-hidden="true"><circle class="head" cx="514" cy="306" r="85" fill="#0dd1f2"/><path class="arm" fill="#0dd1f2" d="M258 419h205v95H258z"/><path class="body" fill="#ff9830" d="M462 419h306v94H564v284H258v-95h204z"/></svg><span class="name"><b>IT</b>Suporte</span></h1></header>
 <section class="card"><nav id="tabs" role="tablist"></nav><div id="links">A carregar…</div></section>
-<section class="card"><h2>Programas Diversos<span id="count"></span></h2><div class="tools"><input id="q" type="search" placeholder="Pesquisar ferramentas…" aria-label="Pesquisar ferramentas"><button id="open" title="Abrir tudo" aria-label="Abrir tudo">+</button><button id="close" title="Fechar tudo" aria-label="Fechar tudo">−</button><div class="view"><svg viewBox="0 0 24 24"><path d="M2 9h7v6H2zm13-7h7v6h-7zm0 14h7v6h-7zM9 11h2V4h4v2h-2v12h2v2h-4v-7H9z"/></svg><button id="mode" role="switch" aria-checked="false" aria-label="Vista em colunas"></button><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 3h5v18H4zm11 0h5v18h-5z"/></svg></div></div><div class="box"><ul id="tree"><li>A carregar…</li></ul></div></section>
-<footer class="card"><p class="mirrors"><a href="https://itsuporte.web.app/" title="https://itsuporte.web.app/"><span aria-hidden="true">🔥</span> web.app</a><a href="https://itsuporte.altervista.org/" title="https://itsuporte.altervista.org/"><span aria-hidden="true">⛰️</span> Altervista</a><a href="https://itsuporte.fly.dev/" title="https://itsuporte.fly.dev/"><span aria-hidden="true">🎈</span> Fly.io</a><a href="https://itsuporte.pages.dev/" title="https://itsuporte.pages.dev/"><span aria-hidden="true">☁️</span> pages.dev</a></p><div class="row"><span id="upd"></span><span>ITSuporte 2015-2026 <img src="images/heart.png" alt="com amor" title="Amor"> <img src="images/bpor.ico" alt="Portugal" title="Portugal"></span><span id="info"></span></div></footer>
+<section class="card"><div class="tools"><input id="q" type="search" placeholder="Pesquisar ferramentas…" aria-label="Pesquisar ferramentas"><button id="open" title="Abrir tudo" aria-label="Abrir tudo">+</button><button id="close" title="Fechar tudo" aria-label="Fechar tudo">−</button><div class="view"><svg viewBox="0 0 24 24"><path d="M2 9h7v6H2zm13-7h7v6h-7zm0 14h7v6h-7zM9 11h2V4h4v2h-2v12h2v2h-4v-7H9z"/></svg><button id="mode" role="switch" aria-checked="false" aria-label="Vista em colunas"></button><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 3h5v18H4zm11 0h5v18h-5z"/></svg></div></div><div class="box"><ul id="tree"><li>A carregar…</li></ul></div></section>
+<footer class="card"><p class="mirrors"><a href="https://itsuporte.web.app/" title="https://itsuporte.web.app/"><span aria-hidden="true">🔥</span> web.app</a><a href="https://itsuporte.altervista.org/" title="https://itsuporte.altervista.org/"><span aria-hidden="true">⛰️</span> Altervista</a><a href="https://itsuporte.fly.dev/" title="https://itsuporte.fly.dev/"><span aria-hidden="true">🎈</span> Fly.io</a><a href="https://itsuporte.pages.dev/" title="https://itsuporte.pages.dev/"><span aria-hidden="true">☁️</span> pages.dev</a></p><div class="row"><span id="upd"></span><span>ITSuporte 2015-2026 Made with <img src="images/heart.png" alt="com amor" title="Amor"> in <img src="images/bpor.ico" alt="Portugal" title="Portugal"></span><span id="info"></span></div></footer>
 </div>
 <script>
 // Fontes de dados (as mesmas do site atual)
@@ -112,7 +120,7 @@ async function node(n){
 async function tree(){
   const data=await get(DB+".json"),list=[];
   for(const n of Object.values(data.children||data))if(n&&n.title)list.push(await node(n));
-  $("#tree").replaceChildren(...list);$("#count").textContent=$("#tree").querySelectorAll("a").length+" programas";
+  $("#tree").replaceChildren(...list);
 }
 let saved;
 function filter(){
