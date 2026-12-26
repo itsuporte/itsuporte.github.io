@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ITSuporte</title><link rel="icon" href="images/favicon.ico">
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#1c232b;--mut:#606b77;--line:#e0e3e8;--ac:#fe4902;--side:#202a35;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#11161c;--card:#1b222b;--ink:#e8edf2;--mut:#98a4b1;--line:#2c3540;--side:#171e26}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 "Segoe UI",system-ui,sans-serif;display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+aside{background:var(--side);color:#fff;padding:16px 10px}h1{font-size:22px;margin:0 8px 16px;border-bottom:3px solid var(--ac);padding-bottom:10px}h1 img{width:24px;vertical-align:-3px;margin-right:8px}
+nav button{display:block;width:100%;text-align:left;font:inherit;color:#dbe2ea;background:none;border:0;border-radius:6px;padding:7px 10px;cursor:pointer}
+nav button:hover{background:#ffffff14}nav button[aria-current=true]{background:var(--ac);color:#1c0b00;font-weight:600}
+main{padding:18px 24px;min-width:0}#q{width:100%;font:inherit;font-size:16px;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:11px 14px}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}h2{font-size:14px;color:var(--mut);margin:20px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.grid a,.grid span.t{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 10px;color:inherit;text-decoration:none;overflow-wrap:anywhere}
+.grid a:hover{border-color:var(--ac);box-shadow:inset 3px 0 var(--ac)}
+i{flex:none;width:28px;height:28px;border-radius:6px;display:grid;place-items:center;background:#fe490222;color:var(--ac);font-style:normal;font-weight:700}i img{width:18px;height:18px;grid-area:1/1;background:var(--card)}i b{grid-area:1/1}
+footer{color:var(--mut);font-size:12px;margin-top:28px}footer a{color:inherit;margin-right:12px}
+@media(max-width:700px){body{display:block}nav{display:flex;overflow-x:auto}nav button{width:auto;white-space:nowrap}main{padding:14px}}
+</style>
+</head>
+<body>
+<aside><h1><img src="images/Gears_Motion.png" alt="">ITSuporte</h1><nav id="nav"></nav></aside>
+<main><input id="q" type="search" placeholder="Procurar em tudo (tecla /)" aria-label="Procurar"><div id="view">A carregar…</div>
+<footer><p>
+<a href="https://itsuporte.web.app/">web.app</a><a href="https://itsuporte.altervista.org/">Altervista</a><a href="https://itsuporte.fly.dev/">Fly.io</a><a href="https://itsuporte.pages.dev/">pages.dev</a></p>
+<p id="info"></p><p>ITSuporte 2015-2026, feito em Portugal</p><p id="upd"></p></footer></main>
+<script>
+// Fontes de dados (as mesmas do site atual)
+const DB="https://itsuporteapp.firebaseio.com/", LAZY="https://itsuporte.github.io/json/progdiv-lazy.json", MENU="html/head_menu.html";
+const $=s=>document.querySelector(s), el=(t,x)=>{const e=document.createElement(t);if(x)e.textContent=x;return e};
+const get=async(u,type="json")=>{const r=await fetch(u,{cache:"no-store"});if(!r.ok)throw r.status;return r[type]()};
+function link(title,href,target,base=location.href){
+  let u;try{u=new URL(href,base)}catch{}
+  const ok=u&&/^(https?|ftp|mailto):$/.test(u.protocol), a=el(ok?"a":"span"), i=el("i");
+  a.className="t";i.append(el("b",title[0].toUpperCase()));a.append(i,title);
+  if(!ok)return a;
+  a.href=u;a.target=target||"_self";a.rel="noopener";a.title=u.href+"\nShift+clique copia o endereço";
+  if(u.hostname&&!/itsuporte/.test(u.hostname)){const m=el("img");m.alt="";m.onerror=()=>m.remove();m.src="https://www.google.com/s2/favicons?sz=64&domain="+u.hostname;i.append(m)}
+  a.onclick=e=>{if(e.shiftKey){e.preventDefault();navigator.clipboard.writeText(a.href)}};
+  return a;
+}
+const cats=new Map([["Início",[]]]);let current="Início",failed=[];
+const add=(cat,group,item)=>{if(!cats.has(cat))cats.set(cat,[]);let g=cats.get(cat).find(x=>x.name===group);if(!g)cats.get(cat).push(g={name:group,items:[]});g.items.push(item)};
+async function menu(){
+  const doc=new DOMParser().parseFromString(await get(MENU,"text"),"text/html"),base=new URL(MENU,location.href);
+  doc.querySelectorAll('[id^="tabs-subindex-"]').forEach(tab=>{
+    const tn=doc.querySelector(`a[href="#${tab.id}"]`)?.textContent||"",heads={};
+    tab.querySelectorAll(":scope > div").forEach(d=>{
+      const h=d.querySelector("h4")?.textContent.trim();if(h)heads[d.className]=h;
+      d.querySelectorAll("a[href]").forEach(a=>{const t=a.textContent.trim(),r=a.getAttribute("href");
+        if(t&&r)add("Início",`${heads[d.className]||"Outros"} (${tn})`,[t,r,a.getAttribute("target"),base])});
+    });
+  });
+}
+let lazy;
+async function walk(n,cat,path){
+  if(!(n.folder||n.lazy||n.children)){add(cat,path,[n.title,n.data?.href??n.href,n.data?.target??n.target]);return}
+  let kids=n.children;
+  if(!kids&&n.lazy){try{const x=await(lazy??=get(LAZY));kids=x.children||x}catch{failed.push(n.title);return}}
+  for(const c of kids||[])if(c&&c.title)await walk(c,cat,c.folder||c.lazy||c.children?`${path} / ${c.title}`:path);
+}
+async function tree(){
+  const data=await get(DB+".json");
+  for(const n of Object.values(data.children||data))if(n&&n.title){
+    if(n.folder||n.lazy||n.children)await walk(n,n.title,n.title);else await walk(n,"Outros programas","Outros programas");
+  }
+}
+function render(){
+  const q=$("#q").value.trim().toLowerCase(),v=$("#view");v.textContent="";$("#nav").textContent="";
+  for(const name of cats.keys()){const b=el("button",name);b.setAttribute("aria-current",!q&&name===current);b.onclick=()=>{current=name;$("#q").value="";render()};$("#nav").append(b)}
+  const groups=q?[...cats.values()].flat():cats.get(current)||[];
+  for(const g of groups){
+    const items=g.items.filter(x=>!q||`${x[0]} ${g.name}`.toLowerCase().includes(q));if(!items.length)continue;
+    const grid=el("div");grid.className="grid";items.forEach(x=>grid.append(link(...x)));v.append(el("h2",g.name),grid);
+  }
+  if(failed.length)v.append(el("p","Não foi possível carregar: "+failed.join(", ")+". Recarregue a página."));
+  if(!v.children.length)v.append(el("p",q?"Sem resultados.":"Sem conteúdo."));
+}
+$("#q").oninput=render;
+$("#q").onkeydown=e=>{if(e.key==="Enter")$("#view a")?.click()};
+addEventListener("keydown",e=>{if(e.key==="/"&&document.activeElement!==$("#q")){e.preventDefault();$("#q").focus()}});
+menu().catch(()=>failed.push("ligações")).then(()=>{render();return tree()}).catch(()=>failed.push("programas")).then(render);
+get(DB+"0/LastUpdate.json").then(d=>{if(d)$("#upd").textContent="Atualizado em: "+d}).catch(()=>{});
+const ua=navigator.userAgent, os=(ua.match(/Windows|Android|iPhone|iPad|Mac OS|Linux/)||["?"])[0], br=(ua.match(/(Edg|OPR|Firefox|Chrome|Version)\/\d+/)||["?"])[0].replace("Edg/","Edge ").replace("OPR/","Opera ").replace("Version/","Safari ").replace("/"," ");
+const info=`Browser ${br}, sistema ${os}`;$("#info").textContent=info;
+get("https://ipinfo.io/ip","text").then(ip=>$("#info").textContent=`${info}, IP público ${ip.trim()}`).catch(()=>{});
+</script>
+</body>
+</html>
