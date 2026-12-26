@@ -93,6 +93,13 @@ summary:hover::before{background-image:url(images/folder-regular-lar.png)}detail
 #tree ul li::before,#tree ul li::after{border-color:#222}
 #tree ul li:has(>a:hover,>details>summary:hover)::after{border-color:#ff9830}
 #tree li>a:not(:hover)::before,#tree li>span::before{filter:grayscale(1) contrast(1.8)}
+#tabs{align-items:flex-end}#tabs button{margin-bottom:6px}
+#tabs button[aria-selected=true]{margin-bottom:0;padding-bottom:9px;border-radius:8px 8px 0 0;box-shadow:none}
+#links{background:#fff0df;border-top:3px solid #ff9830;border-radius:0 8px 8px 8px;padding:8px 8px 4px}
+#links>.pane{display:flex;flex-wrap:wrap;gap:10px;margin:0}#links>.pane[hidden]{display:flex!important}
+.pane>div{flex:1 1 140px;min-width:0}.pane>div:has(li:nth-child(3)){flex:2 1 270px}.pane>div:has(li:nth-child(3)) ul{display:grid;grid-template-columns:1fr 1fr;column-gap:8px}
+.pane h3{border-color:#ffc48a}.pane li a,.pane li>span{display:flex;align-items:center;gap:7px;padding:2px 4px}.pane li a:hover{background:#fff}
+.ico{flex:none;width:18px;text-align:center;font-size:14px}.ico img{width:16px;height:16px;vertical-align:-3px}
 </style>
 </head>
 <body><div class="wrap">
@@ -113,6 +120,12 @@ function link(title,href,target,base=location.href){
   a.onclick=e=>{if(e.shiftKey){e.preventDefault();navigator.clipboard.writeText(a.href)}};
   return a;
 }
+function withIcon(a,group){
+  const i=el("span"),url=a.getAttribute("href")||"";i.className="ico";i.setAttribute("aria-hidden","true");
+  i.textContent=/\.zip$/i.test(url)?"🗜️":/\.pdf$/i.test(url)?"📕":/remoto/i.test(group)?"🖥️":/ficheiro/i.test(group)?"📁":"🌐";
+  try{const h=new URL(url).hostname;if(h&&!h.startsWith("files.")){const m=el("img");m.alt="";m.onload=()=>i.replaceChildren(m);m.src="https://www.google.com/s2/favicons?sz=64&domain="+h}}catch{}
+  a.prepend(i);return a;
+}
 async function menu(){
   const doc=new DOMParser().parseFromString(await get(MENU,"text"),"text/html"),base=new URL(MENU,location.href);
   $("#links").textContent="";
@@ -126,7 +139,7 @@ async function menu(){
       d.querySelectorAll("a[href]").forEach(x=>{const t=x.textContent.trim(),r=x.getAttribute("href");if(!t||!r)return;
         const k=last;
         if(!cols[k]){const g=el("div");g.append(el("h3",k),cols[k]=el("ul"));pane.append(g)}
-        const li=el("li");li.append(link(t,r,x.getAttribute("target"),base));cols[k].append(li)});
+        const li=el("li");li.append(withIcon(link(t,r,x.getAttribute("target"),base),k));cols[k].append(li)});
     });
     $("#tabs").append(btn);$("#links").append(pane);
   });
