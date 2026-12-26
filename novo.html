@@ -68,6 +68,9 @@ h1{font-size:28px;letter-spacing:0}.name{animation:none;background:none;-webkit-
 .head,.arm,.body{animation:none}.logo{animation:glitch 4s steps(1) infinite}
 @keyframes glitch{0%,86%,100%{transform:none;filter:drop-shadow(2px 3px 3px #00000059)}88%{transform:translateX(-3px) skewX(12deg);filter:drop-shadow(5px 0 0 #0dd1f2) drop-shadow(-5px 0 0 #ff3d6e)}90%{transform:translateX(3px);filter:drop-shadow(-4px 0 0 #0dd1f2) drop-shadow(4px 0 0 #ff3d6e);clip-path:inset(20% -20% 35% -20%)}92%{transform:skewX(-10deg);filter:drop-shadow(3px 2px 0 #0dd1f2)}94%{transform:translateY(2px);clip-path:inset(55% -20% 0 -20%)}96%{transform:none;clip-path:none}}
 @media(prefers-reduced-motion:reduce){.logo{animation:none}}
+::highlight(q){background:#ffd9a8;color:#263442}#tree a.sel{background:#fff0e6;box-shadow:inset 0 0 0 1px #ff9830}
+footer .row{grid-template-columns:auto 1fr auto;font-size:11px;white-space:nowrap}footer .row>span:nth-child(2){text-align:center}footer .chip{margin-left:6px}footer #upd .chip{margin:0}
+@media(max-width:860px){footer .row{grid-template-columns:1fr;white-space:normal}}
 </style>
 </head>
 <body><div class="wrap">
@@ -123,20 +126,40 @@ async function tree(){
   $("#tree").replaceChildren(...list);
 }
 let saved;
+let sel;
+const hits=()=>[...document.querySelectorAll("#tree a")].filter(x=>!x.closest("li[hidden]")&&x.checkVisibility());
+function pick(a){sel?.classList.remove("sel");sel=a;if(a){a.classList.add("sel");a.scrollIntoView({block:"nearest"})}}
+function mark(q){
+  if(!window.Highlight)return;
+  const h=new Highlight();
+  if(q)document.querySelectorAll("#tree a,#tree summary").forEach(e=>{
+    const t=e.firstChild,i=t?.nodeType===3?t.data.toLowerCase().indexOf(q):-1;
+    if(i<0)return;const r=new Range();r.setStart(t,i);r.setEnd(t,i+q.length);h.add(r)});
+  CSS.highlights.set("q",h);
+}
 function filter(){
   const q=$("#q").value.trim().toLowerCase(),all=[...document.querySelectorAll("#tree details")];
   if(q&&!saved)saved=new Map(all.map(d=>[d,d.open]));
-  document.querySelectorAll(".pane li,#tree li").forEach(li=>li.hidden=false);
-  if(!q){saved?.forEach((o,d)=>d.open=o);saved=null;return}
-  const walk=(li,inside)=>{
-    const d=li.querySelector(":scope>details"),own=(d?d.firstChild:li).textContent.toLowerCase().includes(q);
-    let below=false;
-    if(d)d.querySelectorAll(":scope>ul>li").forEach(c=>{if(walk(c,inside||own))below=true});
-    li.hidden=!(own||below||inside);if(below)d.open=true;
-    return own||below;
-  };
-  document.querySelectorAll(".pane ul>li,#tree>li").forEach(li=>walk(li));
+  document.querySelectorAll("#tree li").forEach(li=>li.hidden=false);
+  if(q){
+    const walk=(li,inside)=>{
+      const d=li.querySelector(":scope>details"),own=(d?d.firstChild.firstChild.textContent:li.textContent).toLowerCase().includes(q);
+      let below=false;
+      if(d)d.querySelectorAll(":scope>ul>li").forEach(c=>{if(walk(c,inside||own))below=true});
+      li.hidden=!(own||below||inside);if(d)d.open=below;
+      return own||below;
+    };
+    document.querySelectorAll("#tree>li").forEach(li=>walk(li));
+  }else{saved?.forEach((o,d)=>d.open=o);saved=null}
+  all.forEach(d=>{const n=d.querySelector(":scope>summary>small");if(n)n.textContent=[...d.querySelectorAll("a")].filter(x=>!x.closest("li[hidden]")).length});
+  mark(q);pick(q?hits()[0]:null);
 }
+$("#q").onkeydown=e=>{
+  if(e.key==="Escape"){e.preventDefault();$("#q").value="";filter();return}
+  const list=hits();
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();const i=list.indexOf(sel)+(e.key==="ArrowDown"?1:-1);pick(list[Math.max(0,Math.min(i,list.length-1))])}
+  if(e.key==="Enter"&&sel)sel.click();
+};
 $("#q").oninput=filter;
 const setMode=c=>{$("#mode").setAttribute("aria-checked",c);$("#tree").classList.toggle("colunas",c)};
 $("#mode").onclick=()=>{const c=$("#mode").getAttribute("aria-checked")!=="true";setMode(c);try{localStorage.setItem("colunas",c?1:0)}catch{}};
