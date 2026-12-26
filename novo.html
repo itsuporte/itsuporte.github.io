@@ -5,12 +5,15 @@
 <title>ITSuporte</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22218%20214%20590%20590%22%3E%3Ccircle%20cx%3D%22514%22%20cy%3D%22306%22%20r%3D%2285%22%20fill%3D%22%230dd1f2%22/%3E%3Cpath%20fill%3D%22%230dd1f2%22%20d%3D%22M258%20419h205v95H258z%22/%3E%3Cpath%20fill%3D%22%23ff9830%22%20d%3D%22M462%20419h306v94H564v284H258v-95h204z%22/%3E%3C/svg%3E">
 <style>
 :root{--ac:#fe4902;--ink:#333;--mut:#6b6b6b;--card:#ffffffe8;--line:#dbdbdb;--bg:#fdfeff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg) url(images/background2.png) fixed center/cover;color:var(--ink);font:15px/1.5 "Lucida Sans","Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);min-height:100vh;color:var(--ink);font:15px/1.5 "Lucida Sans","Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(#3332 1px,transparent 1.5px) 0 0/22px 22px,radial-gradient(60vmax at 0% 0%,#0dd1f255,transparent 70%),radial-gradient(55vmax at 100% 20%,#ff983055,transparent 70%),radial-gradient(70vmax at 40% 110%,#fe490233,transparent 70%),linear-gradient(160deg,#fdfeff,#eef3f8)}
 .wrap{max-width:900px;margin:auto;padding:16px}
 .card{background:var(--card);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 28px #0000001f;padding:16px;margin-bottom:14px}
-header{position:sticky;top:8px;z-index:2;display:flex;flex-wrap:wrap;gap:12px;align-items:center;border-top:4px solid var(--ac)}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;border-top:4px solid var(--ac)}
 h1{margin:0 auto 0 0;font-size:30px;letter-spacing:2px;text-shadow:3px 3px 4px #aaa}h1{display:flex;align-items:center;gap:10px}h1 img{width:46px;height:46px}.gears{width:40px;height:35px}.g1{animation:spin 9s linear infinite}.g2{animation:spin 6s linear infinite reverse}@keyframes spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.g1,.g2{animation:none}}
-#q{font:inherit;width:280px;max-width:100%;border:2px solid #333;border-radius:99px;padding:8px 16px;background:#fff;color:#333}#q:focus{border-color:var(--ac);outline:0;box-shadow:0 0 0 4px #fe490233}
+.tools{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:10px;margin:-14px -16px 0;padding:12px 16px;background:#fffffff5;border-bottom:1px solid var(--line)}.tools>button{width:46px;border-radius:12px;font-size:22px;font-weight:700;box-shadow:0 2px 8px #0000001a}.view{display:flex;align-items:center;gap:10px;border:1px solid var(--ac);border-radius:12px;padding:4px 12px;color:var(--ac)}.view svg{width:20px;height:20px;fill:currentColor}#mode{width:46px;height:24px;padding:0;border:0;background:#fe490240;position:relative}#mode::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0005;transition:left .2s}#mode[aria-checked=true]{background:var(--ac)}#mode[aria-checked=true]::after{left:24px}
+#tree.colunas{columns:2 300px;column-gap:14px}#tree.colunas>li{break-inside:avoid;border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:10px;padding:2px}
+#q{font:inherit;flex:1;min-width:200px;border:1px solid var(--line);border-radius:12px;padding:10px 16px;background:#fff;color:#333}#q:focus{border-color:var(--ac);outline:0;box-shadow:0 0 0 4px #fe490233}
 nav,.bar{display:flex;gap:6px;flex-wrap:wrap}button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;padding:5px 16px}
 button:hover{border-color:var(--ac)}button[aria-selected=true]{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:700}:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:12px}
@@ -31,9 +34,9 @@ footer{text-align:center;font-size:12px;color:var(--mut)}footer a{margin:0 8px;c
 </style>
 </head>
 <body><div class="wrap">
-<header class="card"><h1><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22218%20214%20590%20590%22%3E%3Ccircle%20cx%3D%22514%22%20cy%3D%22306%22%20r%3D%2285%22%20fill%3D%22%230dd1f2%22/%3E%3Cpath%20fill%3D%22%230dd1f2%22%20d%3D%22M258%20419h205v95H258z%22/%3E%3Cpath%20fill%3D%22%23ff9830%22%20d%3D%22M462%20419h306v94H564v284H258v-95h204z%22/%3E%3C/svg%3E" alt="">ITSuporte<svg class="gears" viewBox="0 0 64 56" aria-hidden="true"><g transform="translate(22 22)" fill="none" stroke="#0dd1f2"><g class="g1"><circle r="13" stroke-width="7.15"/><circle r="17.55" stroke-width="5.2" pathLength="16" stroke-dasharray="1.1 .9"/></g></g><g transform="translate(47 40)" fill="none" stroke="#ff9830"><g class="g2"><circle r="8.5" stroke-width="4.675000000000001"/><circle r="11.475000000000001" stroke-width="3.4000000000000004" pathLength="16" stroke-dasharray="1.1 .9"/></g></g></svg></h1><input id="q" type="search" placeholder="Filtro... (tecla /)" aria-label="Filtro"></header>
+<header class="card"><h1><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22218%20214%20590%20590%22%3E%3Ccircle%20cx%3D%22514%22%20cy%3D%22306%22%20r%3D%2285%22%20fill%3D%22%230dd1f2%22/%3E%3Cpath%20fill%3D%22%230dd1f2%22%20d%3D%22M258%20419h205v95H258z%22/%3E%3Cpath%20fill%3D%22%23ff9830%22%20d%3D%22M462%20419h306v94H564v284H258v-95h204z%22/%3E%3C/svg%3E" alt="">ITSuporte<svg class="gears" viewBox="0 0 64 56" aria-hidden="true"><g transform="translate(22 22)" fill="none" stroke="#0dd1f2"><g class="g1"><circle r="13" stroke-width="7.15"/><circle r="17.55" stroke-width="5.2" pathLength="16" stroke-dasharray="1.1 .9"/></g></g><g transform="translate(47 40)" fill="none" stroke="#ff9830"><g class="g2"><circle r="8.5" stroke-width="4.675000000000001"/><circle r="11.475000000000001" stroke-width="3.4000000000000004" pathLength="16" stroke-dasharray="1.1 .9"/></g></g></svg></h1></header>
 <section class="card"><nav id="tabs" role="tablist"></nav><div id="links">A carregar…</div></section>
-<section class="card"><h2>Programas Diversos<span id="count"></span></h2><div class="bar"><button id="open">Abrir tudo</button><button id="close">Fechar tudo</button></div><ul id="tree"><li>A carregar…</li></ul></section>
+<section class="card"><h2>Programas Diversos<span id="count"></span></h2><div class="tools"><input id="q" type="search" placeholder="Pesquisar ferramentas…" aria-label="Pesquisar ferramentas"><button id="open" title="Abrir tudo" aria-label="Abrir tudo">+</button><button id="close" title="Fechar tudo" aria-label="Fechar tudo">−</button><div class="view"><svg viewBox="0 0 24 24"><path d="M2 9h7v6H2zm13-7h7v6h-7zm0 14h7v6h-7zM9 11h2V4h4v2h-2v12h2v2h-4v-7H9z"/></svg><button id="mode" role="switch" aria-checked="false" aria-label="Vista em colunas"></button><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 3h5v18H4zm11 0h5v18h-5z"/></svg></div></div><ul id="tree"><li>A carregar…</li></ul></section>
 <footer class="card"><p>
 <a href="https://itsuporte.web.app/">web.app</a><a href="https://itsuporte.altervista.org/">Altervista</a><a href="https://itsuporte.fly.dev/">Fly.io</a><a href="https://itsuporte.pages.dev/">pages.dev</a></p>
 <p id="info"></p><p>ITSuporte 2015-2026, feito em Portugal</p><p id="upd"></p></footer>
@@ -100,6 +103,11 @@ function filter(){
   document.querySelectorAll(".pane ul>li,#tree>li").forEach(li=>walk(li));
 }
 $("#q").oninput=filter;
+const setMode=c=>{$("#mode").setAttribute("aria-checked",c);$("#tree").classList.toggle("colunas",c)};
+$("#mode").onclick=()=>{const c=$("#mode").getAttribute("aria-checked")!=="true";setMode(c);try{localStorage.setItem("colunas",c?1:0)}catch{}};
+try{setMode(localStorage.getItem("colunas")==="1")}catch{}
+const fade=()=>{const h=$("header"),o=Math.max(0,1-scrollY/110);h.style.opacity=o;h.style.visibility=o?"visible":"hidden"};
+addEventListener("scroll",fade,{passive:true});fade();
 addEventListener("keydown",e=>{if(e.key==="/"&&document.activeElement!==$("#q")){e.preventDefault();$("#q").focus()}});
 $("#open").onclick=()=>document.querySelectorAll("#tree details").forEach(d=>d.open=true);
 $("#close").onclick=()=>document.querySelectorAll("#tree details").forEach(d=>d.open=false);
