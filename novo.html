@@ -45,10 +45,22 @@ button[aria-selected=true]{background:#fff0e6;border-color:#ffb48a;color:#b84310
 .mirrors a{display:inline-block}footer .row{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;border-top:1px solid var(--line);margin-top:6px;padding-top:6px}
 #upd{text-align:left}#info{text-align:right}.chip{margin-left:8px;white-space:nowrap}#upd .chip{margin:0}.row img{width:12px;height:12px;vertical-align:-1px}
 @media(max-width:700px){footer .row{grid-template-columns:1fr}#upd,#info{text-align:center}}
+header.card{justify-content:center;height:68px;padding:0 14px}
+h1{margin:0;gap:14px;text-shadow:none;letter-spacing:.5px;font:800 30px/1 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif}
+.name{background:linear-gradient(100deg,#263442 40%,#0dbbe0 50%,#263442 60%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s ease-in-out infinite}
+.name b{-webkit-text-fill-color:#f5821f}
+.logo{width:46px;height:46px;padding:5px;background:#fff;border-radius:14px;box-shadow:0 4px 14px #0dd1f240,0 0 0 1px #0000000d;overflow:visible}
+.head{animation:drop 6s cubic-bezier(.3,1.5,.5,1) infinite}.arm{animation:left 6s cubic-bezier(.3,1.3,.5,1) infinite}.body{animation:right 6s cubic-bezier(.3,1.3,.5,1) infinite}
+@keyframes drop{0%{transform:translateY(-120px);opacity:0}12%,92%{transform:none;opacity:1}100%{transform:translateY(-120px);opacity:0}}
+@keyframes left{0%{transform:translateX(-130px);opacity:0}10%,92%{transform:none;opacity:1}100%{transform:translateX(-130px);opacity:0}}
+@keyframes right{0%{transform:translateX(130px);opacity:0}10%,92%{transform:none;opacity:1}100%{transform:translateX(130px);opacity:0}}
+@keyframes shine{0%,30%{background-position:100% 0}65%,100%{background-position:0 0}}
+@media(prefers-reduced-motion:reduce){.head,.arm,.body,.name{animation:none}}
+#links{display:grid;min-height:122px;align-content:start}#links>.pane{grid-area:1/1;align-content:start}#links>.pane[hidden]{display:grid!important;visibility:hidden}
 </style>
 </head>
 <body><div class="wrap">
-<header class="card"><h1><svg class="logo" viewBox="218 214 590 590" aria-hidden="true"><circle class="head" cx="514" cy="306" r="85" fill="#0dd1f2"/><path class="arm" fill="#0dd1f2" d="M258 419h205v95H258z"/><path fill="#ff9830" d="M462 419h306v94H564v284H258v-95h204z"/></svg>ITSuporte</h1></header>
+<header class="card"><h1><svg class="logo" viewBox="218 214 590 590" aria-hidden="true"><circle class="head" cx="514" cy="306" r="85" fill="#0dd1f2"/><path class="arm" fill="#0dd1f2" d="M258 419h205v95H258z"/><path class="body" fill="#ff9830" d="M462 419h306v94H564v284H258v-95h204z"/></svg><span class="name"><b>IT</b>Suporte</span></h1></header>
 <section class="card"><nav id="tabs" role="tablist"></nav><div id="links">A carregar…</div></section>
 <section class="card"><h2>Programas Diversos<span id="count"></span></h2><div class="tools"><input id="q" type="search" placeholder="Pesquisar ferramentas…" aria-label="Pesquisar ferramentas"><button id="open" title="Abrir tudo" aria-label="Abrir tudo">+</button><button id="close" title="Fechar tudo" aria-label="Fechar tudo">−</button><div class="view"><svg viewBox="0 0 24 24"><path d="M2 9h7v6H2zm13-7h7v6h-7zm0 14h7v6h-7zM9 11h2V4h4v2h-2v12h2v2h-4v-7H9z"/></svg><button id="mode" role="switch" aria-checked="false" aria-label="Vista em colunas"></button><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 3h5v18H4zm11 0h5v18h-5z"/></svg></div></div><div class="box"><ul id="tree"><li>A carregar…</li></ul></div></section>
 <footer class="card"><p class="mirrors"><a href="https://itsuporte.web.app/" title="https://itsuporte.web.app/"><span aria-hidden="true">🔥</span> web.app</a><a href="https://itsuporte.altervista.org/" title="https://itsuporte.altervista.org/"><span aria-hidden="true">⛰️</span> Altervista</a><a href="https://itsuporte.fly.dev/" title="https://itsuporte.fly.dev/"><span aria-hidden="true">🎈</span> Fly.io</a><a href="https://itsuporte.pages.dev/" title="https://itsuporte.pages.dev/"><span aria-hidden="true">☁️</span> pages.dev</a></p><div class="row"><span id="upd"></span><span>ITSuporte 2015-2026 <img src="images/heart.png" alt="com amor" title="Amor"> <img src="images/bpor.ico" alt="Portugal" title="Portugal"></span><span id="info"></span></div></footer>
