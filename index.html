@@ -1,104 +1,329 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-PT">
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js"> <!--<![endif]-->
+
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ITSuporte</title><link rel="icon" href="images/favicon.ico">
-<style>
-:root{--bg:#f3f5f7;--card:#fff;--ink:#17212b;--mut:#5d6b78;--line:#d8dee5;--ac:#c93a00;color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root{--bg:#12181f;--card:#1a232c;--ink:#e6edf3;--mut:#98a7b5;--line:#2d3945;--ac:#ff7a45}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
-main,header,footer{max-width:1100px;margin:auto;padding:16px}
-header{display:flex;flex-wrap:wrap;gap:12px;align-items:center}h1{margin:0 auto 0 0;font-size:28px}h1 img{width:28px;vertical-align:-3px;margin-right:8px}
-input,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px}button{cursor:pointer}
-button[aria-selected=true]{border-color:var(--ac);color:var(--ac);font-weight:600}:focus-visible{outline:2px solid var(--ac)}
-main{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}@media(max-width:760px){main{grid-template-columns:1fr}}
-section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
-h2{font-size:18px;margin:0 0 8px}h3{font-size:14px;color:var(--mut);margin:14px 0 4px}
-a{color:var(--ink);text-decoration:none;overflow-wrap:anywhere}a:hover{color:var(--ac);text-decoration:underline}
-ul{list-style:none;margin:0;padding:0}li ul{padding-left:18px;border-left:1px solid var(--line)}li,summary{padding:2px 0}summary{cursor:pointer;font-weight:600}
-[hidden]{display:none!important}.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
-footer{color:var(--mut);font-size:13px}footer a{margin-right:12px;color:var(--mut)}
-</style>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>ITSuporte</title>
+   <link rel="shortcut icon" target="_parent" href="images/favicon.ico" type="image/x-icon" />
+   <!--[if IE]><link rel="shortcut icon" href="images/favicon.ico"><![endif]-->
+   <link rel="icon" target="_parent" href="images/favicon.ico">
+
+	<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate, post-check=0, pre-check=0" />
+	<meta http-equiv="Expires" content="0" />
+	<meta http-equiv="expires" content="Tue, 01 Jan 1980 1:00:00 GMT" />
+	<meta http-equiv="Pragma" content="no-cache" />
+
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.8.23/jquery-ui.min.js"></script>
+	<link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.8.23/themes/south-street/jquery-ui.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/platform/1.3.6/platform.js"></script>
+	
+	<!-- Begin Cookie Consent plugin by Insites. - https://cookieconsent.insites.com/ -->
+	<link rel="stylesheet" type="text/css" href="//cdnjs.cloudflare.com/ajax/libs/cookieconsent2/3.0.3/cookieconsent.min.css" />
+	<script src="//cdnjs.cloudflare.com/ajax/libs/cookieconsent2/3.0.3/cookieconsent.min.js"></script>
+	<script>
+	window.addEventListener("load", function(){
+	window.cookieconsent.initialise({
+	  "palette": {
+		"popup": {
+		  "background": "#eaf7f7",
+		  "text": "#5c7291"
+		},
+		"button": {
+		  "background": "#56cbdb",
+		  "text": "#ffffff"
+		}
+	  },
+	  "theme": "classic",
+	  "position": "bottom-right",
+	  "content": {
+		"message": "Este site usa cookies para garantir que obtém a melhor experiência neste site",
+		"dismiss": "Entendi!",
+		"link": "Aprender mais"
+	  }
+	})});
+	</script>
+	<!-- End Cookie Consent plugin -->
+
+	<script>
+	  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+	  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+	  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+	  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+
+	  ga('create', 'UA-76196399-1', 'auto');
+	  ga('send', 'pageview');
+	</script>
+
+   <style>
+     .bg_img{
+		background: url(images/background2.png) fixed center center;
+		background-size: cover;
+		width: 100%;
+		position: fixed;
+		top: 0px;
+		left: 0px;
+		right: 0px;
+		bottom: 0px;
+		z-index: -1;
+     }
+     *{
+		 /*border: 1px solid #FF0000;*/
+		 padding:0;
+         margin:0;
+     }
+     html,body {
+         color:#333;
+		 /*font-family: "Open Sans","lucida grande","Segoe UI",arial,verdana,"lucida sans unicode",tahoma,sans-serif;*/
+		 font-family: 'Lucida Sans', sans-serif, monospace;
+         font-size:14px;
+         text-shadow:1px 1px 1px #cacaca;
+         -webkit-text-shadow:1px 1px 1px #cacaca;
+         -moz-text-shadow:1px 1px 1px #cacaca;
+     }
+     body {
+         width: 780;
+         height: auto;
+         margin: 0 auto;
+         padding: 0;
+         background: #FDFEFF;
+         color:#333;
+		 font-family: 'Lucida Sans', sans-serif, monospace;
+         font-size:14px;
+         text-shadow:1px 1px 1px #cacaca;
+         -webkit-text-shadow:1px 1px 1px #cacaca;
+         -moz-text-shadow:1px 1px 1px #cacaca;
+     } 
+     a{
+         padding: 0px 0px 2px 24px;
+         color:#FE4902;
+         text-decoration:none;
+		 font-family: 'Lucida Sans', sans-serif, monospace;
+		 text-shadow: 1px 1px 1px #aaa;
+         -webkit-text-shadow: 1px 1px 1px #aaa;
+         -moz-text-shadow: 1px 1px 1px #aaa;
+		 /*border: 1px solid #FF0000;*/
+     }
+     a:hover{
+         color:#000;
+     }
+     #container{
+ 		 /*float:left;*/
+		 /*background: #FFF url(background11.jpg) no-repeat center center;*/
+         /*background: #FFFFFF;*/
+         background-color: rgba(255, 255, 255, 0.2);
+		 background: rgba(255, 255, 255, 0.2);
+         margin-left:160px;
+         pandding-left:160px;
+         width:700px;
+		 height:48px;
+         margin-top:10px;
+         padding-top:0px;
+         padding-bottom:3px;
+		 border-radius: 5px;
+         border: 1px solid #DBDBDB;
+         /*border:1px solid #EEE;*/
+		 border-color:#888;
+         -webkit-box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.35), 0px 0px 0px rgba(0, 0, 0, 0.1) inset;
+         -moz-box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.35), 0px 0px 0px rgba(0, 0, 0, 0.1) inset;
+		 box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.35), 0px 0px 0px rgba(0, 0, 0, 0.1) inset;
+     }
+     #container_si{
+		 /*float:left;*/
+         width:700px;
+		 height:125px;
+         margin-top:10px;
+         padding-top:5px;
+         margin-left:160px;
+         pandding-left:160px;
+         pandding-rigth:10px;
+         background: #FFFFFF;
+         border: 1px solid #DBDBDB;
+         /*border:1px solid #EEE;*/
+         border-radius:5px;
+		 border-color:#888;
+         -webkit-box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.35), 0px 0px 0px rgba(0, 0, 0, 0.1) inset;
+         -moz-box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.35), 0px 0px 0px rgba(0, 0, 0, 0.1) inset;
+		 box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.35), 0px 0px 0px rgba(0, 0, 0, 0.1) inset;
+     }
+     #container_pd{
+		 /*float:left;*/
+         width:700px;
+		 height:auto;
+         margin-top:10px;
+         padding-top:8px;
+         padding-bottom:0px;
+         margin-left:160px;
+         pandding-left:160px;
+         pandding-rigth:10px;
+         background: #FFFFFF;
+         border: 1px solid #DBDBDB;
+         /*border:1px solid #EEE;*/
+         border-radius:5px;
+		 border-color:#888;
+         -webkit-box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.35), 0px 0px 0px rgba(0, 0, 0, 0.1) inset;
+         -moz-box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.35), 0px 0px 0px rgba(0, 0, 0, 0.1) inset;
+		 box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.35), 0px 0px 0px rgba(0, 0, 0, 0.1) inset;
+     }
+     #container_rp{
+		 /*float:left;*/
+         width:700px;
+		 height:auto;
+         padding-top:8px;
+         margin-bottom:5px;
+         padding-bottom:5px;
+		 background: #FFFFFF;
+         -webkit-box-shadow: 0px -3px 5px -1px rgba(0, 0, 0, 0.22);
+         -moz-box-shadow: 0px -3px 5px -1px rgba(0, 0, 0, 0.22);
+		 box-shadow: 0px -3px 5px -1px rgba(0, 0, 0, 0.22);
+		 /*box-shadow: 0px -3px 3px 1px #aaa;
+         -webkit-box-shadow: 0px -3px 3px 1px #aaa;
+         -moz-box-shadow: 0px -3px 3px 1px #aaa;*/
+     }
+     #container_fim{
+         /*background: #FFFFFF;*/
+         background-color: rgba(255, 255, 255, 0.2);
+		 background: rgba(255, 255, 255, 0.2);
+		 margin-left:160px;
+         pandding-left:160px;
+         width:700px;
+		 height:12px;
+         margin-top:10px;
+         padding-top:0px;
+         padding-bottom:3px;
+		 border-radius: 5px;
+         border: 1px solid #DBDBDB;
+		 border-color:#888;
+         -webkit-box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.35), 0px 0px 0px rgba(0, 0, 0, 0.1) inset;
+         -moz-box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.35), 0px 0px 0px rgba(0, 0, 0, 0.1) inset;
+		 box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.35), 0px 0px 0px rgba(0, 0, 0, 0.1) inset;
+     }
+	 .top {
+		 box-shadow: 0 -5px 5px -5px #aaa;
+	 }
+	
+	 .right {
+		 box-shadow: 5px 0 5px -5px #aaa;
+	 }
+	
+	 .bottom {
+		 box-shadow: 0 5px 5px -5px #aaa;
+	 }
+	
+	 .left {
+		 box-shadow: -5px 0 5px -5px #aaa;
+	 }
+     .head{
+         background-color:#FE4902;
+         color:#FFF;
+         font-weight:bold;
+         padding:7px 0 5px 10px;
+         font-size:14px;
+         letter-spacing:1px;
+		 font-family: 'Lucida Sans', sans-serif, monospace;
+     }
+     .head:hover{
+         background-color:#FE4902;
+     }
+     .head span{
+         font-size:9px; letter-spacing:0;
+     }
+     td{
+         background-color:#F3F3F3;
+         padding:6px;
+     }
+     td:hover{
+         background-color:#EFEFEF;
+     }
+     h1{
+         letter-spacing:2px;
+         /*font-weight: 800;*/
+         font-size:38px;
+         font-weight:bold;
+         padding: 0px 0px 10px 10px;
+		 font-family: 'Lucida Sans', sans-serif, monospace;
+         -webkit-text-shadow: 4px 4px 4px #aaa;
+         -moz-text-shadow: 4px 4px 4px #aaa;
+		 text-shadow: 4px 4px 4px #aaa;
+     }
+     h2{
+		 font-family: 'Lucida Sans', sans-serif, monospace;
+         -webkit-text-shadow: 3px 3px 3px #aaa;
+         -moz-text-shadow: 3px 3px 3px #aaa;
+		 text-shadow: 3px 3px 3px #aaa;
+     }
+     h4{
+		 font-family: 'Lucida Sans', sans-serif, monospace;
+         -webkit-text-shadow: 2px 2px 2px #aaa;
+         -moz-text-shadow: 2px 2px 2px #aaa;
+		 text-shadow: 2px 2px 2px #aaa;
+     }
+     h5{
+         font-size:2px;
+     }
+     h6{
+		 font-family: 'Lucida Sans', sans-serif, monospace;
+         font-size: 11px;
+         -webkit-text-shadow: 2px 2px 2px #aaa;
+         -moz-text-shadow: 2px 2px 2px #aaa;
+		 text-shadow: 2px 2px 2px #aaa;
+     }
+   </style>
+
 </head>
+
 <body>
-<header><h1><img src="images/Gears_Motion.png" alt="">ITSuporte</h1>
-<input id="q" type="search" placeholder="Filtrar (tecla /)" aria-label="Filtrar"></header>
-<main>
-<section><h2>Ligações</h2><div id="tabs" class="bar" role="tablist"></div><div id="links">A carregar…</div></section>
-<section><h2>Programas diversos</h2><div class="bar"><button id="open">Abrir tudo</button><button id="close">Fechar tudo</button></div><ul id="tree"><li>A carregar…</li></ul><p id="upd"></p></section>
-</main>
-<footer><p>
-<a href="https://itsuporte.web.app/">web.app</a><a href="https://itsuporte.altervista.org/">Altervista</a><a href="https://itsuporte.fly.dev/">Fly.io</a><a href="https://itsuporte.pages.dev/">pages.dev</a></p>
-<p id="info"></p><p>ITSuporte 2015-2026, feito em Portugal</p></footer>
-<script>
-// Fontes de dados (as mesmas do site atual)
-const DB="https://itsuporteapp.firebaseio.com/", LAZY="https://itsuporte.github.io/json/progdiv-lazy.json", MENU="html/head_menu.html";
-const $=s=>document.querySelector(s), el=(t,x)=>{const e=document.createElement(t);if(x)e.textContent=x;return e};
-const get=async(u,type="json")=>{const r=await fetch(u,{cache:"no-store"});if(!r.ok)throw r.status;return r[type]()};
-function link(title,href,target,base=location.href){
-  let u; try{u=new URL(href,base)}catch{}
-  if(!u||!/^(https?|ftp|mailto):$/.test(u.protocol))return el("span",title);
-  const a=el("a",title);a.href=u;a.target=target||"_self";a.rel="noopener";a.title="Shift+clique copia o endereço";
-  a.onclick=e=>{if(e.shiftKey){e.preventDefault();navigator.clipboard.writeText(a.href)}};
-  return a;
-}
-async function menu(){
-  const doc=new DOMParser().parseFromString(await get(MENU,"text"),"text/html"), base=new URL(MENU,location.href);
-  $("#links").textContent="";
-  doc.querySelectorAll('[id^="tabs-subindex-"]').forEach((tab,i)=>{
-    const name=doc.querySelector(`a[href="#${tab.id}"]`)?.textContent||tab.id;
-    const btn=el("button",name), pane=el("div"), cols={};
-    btn.setAttribute("role","tab");btn.setAttribute("aria-selected",!i);pane.className="pane";pane.hidden=!!i;
-    btn.onclick=()=>{document.querySelectorAll(".pane").forEach(p=>p.hidden=p!==pane);
-      [...$("#tabs").children].forEach(b=>b.setAttribute("aria-selected",b===btn))};
-    tab.querySelectorAll(":scope > div").forEach(d=>{
-      const items=[...d.querySelectorAll("a[href]")].filter(a=>a.getAttribute("href")&&a.textContent.trim());
-      if(!items.length)return;
-      const c=d.className;
-      if(!cols[c]){const g=el("div"),h=d.querySelector("h4")?.textContent.trim();if(h)g.append(el("h3",h));g.append(cols[c]=el("ul"));pane.append(g)}
-      items.forEach(a=>{const li=el("li");li.append(link(a.textContent.trim(),a.getAttribute("href"),a.getAttribute("target"),base));cols[c].append(li)});
-    });
-    $("#tabs").append(btn);$("#links").append(pane);
-  });
-}
-function node(n){
-  const li=el("li");
-  if(!(n.folder||n.lazy||n.children)){li.append(link(n.title,n.data?.href??n.href,n.data?.target??n.target));return li}
-  const d=el("details"),ul=el("ul");d.append(el("summary",n.title),ul);li.append(d);d.open=!!n.expanded;
-  const fill=list=>list.filter(c=>c&&c.title).forEach(c=>ul.append(node(c)));
-  if(n.children)fill(n.children);
-  else if(n.lazy){let done;d.addEventListener("toggle",async()=>{if(!d.open||done)return;done=true;
-    try{const x=await get(LAZY);fill(x.children||x);filter()}catch{done=false;ul.textContent="Não foi possível carregar. Feche e abra a pasta."}})}
-  return li;
-}
-async function tree(){
-  const data=await get(DB+".json");
-  $("#tree").textContent="";
-  Object.values(data.children||data).filter(n=>n&&n.title).forEach(n=>$("#tree").append(node(n)));
-}
-function filter(){
-  const q=$("#q").value.trim().toLowerCase();
-  document.querySelectorAll(".pane li,#tree li").forEach(li=>li.hidden=false);
-  if(!q)return;
-  const walk=(li,inside)=>{
-    const d=li.querySelector(":scope>details"), own=(d?d.firstChild:li).textContent.toLowerCase().includes(q);
-    let below=false;
-    if(d)d.querySelectorAll(":scope>ul>li").forEach(c=>{if(walk(c,inside||own))below=true});
-    li.hidden=!(own||below||inside); if(below)d.open=true;
-    return own||below;
-  };
-  document.querySelectorAll(".pane>div>ul>li,#tree>li").forEach(li=>walk(li));
-}
-$("#q").oninput=filter;
-addEventListener("keydown",e=>{if(e.key==="/"&&document.activeElement!==$("#q")){e.preventDefault();$("#q").focus()}});
-$("#open").onclick=()=>document.querySelectorAll("#tree details").forEach(d=>d.open=true);
-$("#close").onclick=()=>document.querySelectorAll("#tree details").forEach(d=>d.open=false);
-menu().then(filter).catch(()=>$("#links").textContent="Não foi possível carregar as ligações. Recarregue a página.");
-tree().then(filter).catch(()=>$("#tree").textContent="Não foi possível carregar os programas. Recarregue a página.");
-get(DB+"0/LastUpdate.json").then(d=>{if(d)$("#upd").textContent="Atualizado em: "+d}).catch(()=>{});
-const ua=navigator.userAgent, os=(ua.match(/Windows|Android|iPhone|iPad|Mac OS|Linux/)||["?"])[0], br=(ua.match(/(Edg|OPR|Firefox|Chrome|Version)\/\d+/)||["?"])[0].replace("Edg/","Edge ").replace("OPR/","Opera ").replace("Version/","Safari ").replace("/"," ");
-const info=`Browser ${br}, sistema ${os}`;$("#info").textContent=info;
-get("https://ipinfo.io/ip","text").then(ip=>$("#info").textContent=`${info}, IP público ${ip.trim()}`).catch(()=>{});
-</script>
+<div class="bg_img"></div>
+
+<div id='container'>
+   <h1><img target="_parent" src="images/Gears_Motion.png" alt="Imagem" height="34" width="34" style="padding-top: 11px; padding-left: 180px;"/>
+   <a href="" style="margin-top: 0px; position: absolute; text-shadow: 4px 4px 4px #aaa; -webkit-text-shadow: 4px 4px 4px #aaa; -moz-text-shadow: 4px 4px 4px #aaa;">ITSuporte</a></h1>
+</div>
+
+<div id='container_si'>
+	<IFRAME id="iframe_si" target="_parent" src="html/head_menu.html" name="iframe_si" width="100%" height="95%" frameborder="0"></IFRAME>
+	<script>
+		document.getElementById("iframe_si").src = document.getElementById("iframe_si").src
+	</script>
+</div>
+
+<div id='container_pd'>
+	<IFRAME id="iframe_pd" target="_parent" src="html/body_menu.html" name="iframe_pd" width="100%" height="345" frameborder="0"></IFRAME>
+	<script>
+		document.getElementById("iframe_pd").src = document.getElementById("iframe_pd").src
+	</script>
+	<div id='container_rp' align="center"><h6>
+			<script>
+				document.write("Browser " + platform.name + " " + platform.version + " - Sistema Operativo " + platform.os);
+			</script>
+			<script type="application/javascript">
+				function httpGet(theUrl)
+					{
+						var xmlHttp = new XMLHttpRequest();
+						xmlHttp.open( "GET", theUrl, false );
+						xmlHttp.send( null );
+						return xmlHttp.responseText;
+					}
+
+
+				<!-- publicIp = httpGet("https://api.ipify.org/"); -->
+				publicIp = httpGet("https://ipinfo.io/ip");
+				document.write(" - IP Publico " + publicIp);
+			</script>
+	</h6></div>
+</div>
+
+<div id='container_fim'><h6 align="center">
+	<a href="https://itsuporte.web.app/"><img title="https://itsuporte.web.app" src="images/mudar.png" alt="web.app" height="14" width="14" style="margin-bottom: -4px;margin-left: -22px;"/></a><a href="https://itsuporte.altervista.org/"><img title="https://itsuporte.altervista.org" src="images/mudar.png" alt="altervista.org" height="14" width="14" style="margin-bottom: -4px;margin-left: -22px;"/></a><a href="https://itsuporte.fly.dev/"><img title="https://itsuporte.fly.dev" src="images/mudar.png" alt="droppages.com" height="14" width="14" style="margin-bottom: -4px;margin-left: -22px;"/></a><a href="http://itsuporte.pages.dev/"><img title="http://itsuporte.pages.dev" src="images/mudar.png" alt="pages.dev" height="14" width="14" style="margin-bottom: -4px;margin-left: -22px;"/></a><a href="http://itsuporte.bplaced.net/"><img title="http://itsuporte.bplaced.net" src="images/mudar.png" alt="bplaced.net (Antigo)" height="14" width="14" style="margin-bottom: -4px;margin-left: -22px;"/></a></right>
+	<script>document.write("ITSuporte 2015-2026 Made with ");</script>
+	<img title="Amor" src="images/heart.png" alt="IcoCor" height="11" width="11" style="margin-bottom: -2px;"/>
+	<script>document.write(" in ");</script>
+	<img title="Portugal" src="images/bpor.ico" alt="IcoPor" height="14" width="14" style="margin-bottom: -3px;"/>
+</h6></div>
+<script type="text/javascript" src="https://cdn.ywxi.net/js/1.js" async></script>
 </body>
 </html>
