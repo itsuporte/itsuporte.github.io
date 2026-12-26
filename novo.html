@@ -2,14 +2,14 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ITSuporte</title><link rel="icon" href="images/favicon.ico">
+<title>ITSuporte</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22218%20214%20590%20590%22%3E%3Ccircle%20cx%3D%22514%22%20cy%3D%22306%22%20r%3D%2285%22%20fill%3D%22%230dd1f2%22/%3E%3Cpath%20fill%3D%22%230dd1f2%22%20d%3D%22M258%20419h205v95H258z%22/%3E%3Cpath%20fill%3D%22%23ff9830%22%20d%3D%22M462%20419h306v94H564v284H258v-95h204z%22/%3E%3C/svg%3E">
 <style>
 :root{--ac:#fe4902;--ink:#333;--mut:#6b6b6b;--card:#ffffffe8;--line:#dbdbdb;--bg:#fdfeff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg) url(images/background2.png) fixed center/cover;color:var(--ink);font:15px/1.5 "Lucida Sans","Segoe UI",sans-serif}
 .wrap{max-width:900px;margin:auto;padding:16px}
 .card{background:var(--card);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 28px #0000001f;padding:16px;margin-bottom:14px}
 header{position:sticky;top:8px;z-index:2;display:flex;flex-wrap:wrap;gap:12px;align-items:center;border-top:4px solid var(--ac)}
-h1{margin:0 auto 0 0;font-size:30px;letter-spacing:2px;text-shadow:3px 3px 4px #aaa}h1 img{width:32px;vertical-align:-3px;margin-right:8px}
+h1{margin:0 auto 0 0;font-size:30px;letter-spacing:2px;text-shadow:3px 3px 4px #aaa}h1{display:flex;align-items:center;gap:10px}h1 img{width:46px;height:46px}.gears{width:40px;height:35px}.g1{animation:spin 9s linear infinite}.g2{animation:spin 6s linear infinite reverse}@keyframes spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.g1,.g2{animation:none}}
 #q{font:inherit;width:280px;max-width:100%;border:2px solid #333;border-radius:99px;padding:8px 16px;background:#fff;color:#333}#q:focus{border-color:var(--ac);outline:0;box-shadow:0 0 0 4px #fe490233}
 nav,.bar{display:flex;gap:6px;flex-wrap:wrap}button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;padding:5px 16px}
 button:hover{border-color:var(--ac)}button[aria-selected=true]{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:700}:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
@@ -31,7 +31,7 @@ footer{text-align:center;font-size:12px;color:var(--mut)}footer a{margin:0 8px;c
 </style>
 </head>
 <body><div class="wrap">
-<header class="card"><h1><img src="images/Gears_Motion.png" alt="">ITSuporte</h1><input id="q" type="search" placeholder="Filtro... (tecla /)" aria-label="Filtro"></header>
+<header class="card"><h1><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22218%20214%20590%20590%22%3E%3Ccircle%20cx%3D%22514%22%20cy%3D%22306%22%20r%3D%2285%22%20fill%3D%22%230dd1f2%22/%3E%3Cpath%20fill%3D%22%230dd1f2%22%20d%3D%22M258%20419h205v95H258z%22/%3E%3Cpath%20fill%3D%22%23ff9830%22%20d%3D%22M462%20419h306v94H564v284H258v-95h204z%22/%3E%3C/svg%3E" alt="">ITSuporte<svg class="gears" viewBox="0 0 64 56" aria-hidden="true"><g transform="translate(22 22)" fill="none" stroke="#0dd1f2"><g class="g1"><circle r="13" stroke-width="7.15"/><circle r="17.55" stroke-width="5.2" pathLength="16" stroke-dasharray="1.1 .9"/></g></g><g transform="translate(47 40)" fill="none" stroke="#ff9830"><g class="g2"><circle r="8.5" stroke-width="4.675000000000001"/><circle r="11.475000000000001" stroke-width="3.4000000000000004" pathLength="16" stroke-dasharray="1.1 .9"/></g></g></svg></h1><input id="q" type="search" placeholder="Filtro... (tecla /)" aria-label="Filtro"></header>
 <section class="card"><nav id="tabs" role="tablist"></nav><div id="links">A carregar…</div></section>
 <section class="card"><h2>Programas Diversos<span id="count"></span></h2><div class="bar"><button id="open">Abrir tudo</button><button id="close">Fechar tudo</button></div><ul id="tree"><li>A carregar…</li></ul></section>
 <footer class="card"><p>
