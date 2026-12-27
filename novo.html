@@ -4,6 +4,11 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ITSuporte</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22218%20214%20590%20590%22%3E%3Ccircle%20cx%3D%22514%22%20cy%3D%22306%22%20r%3D%2285%22%20fill%3D%22%230dd1f2%22/%3E%3Cpath%20fill%3D%22%230dd1f2%22%20d%3D%22M258%20419h205v95H258z%22/%3E%3Cpath%20fill%3D%22%23ff9830%22%20d%3D%22M462%20419h306v94H564v284H258v-95h204z%22/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap">
+<script>
+const sys=matchMedia("(prefers-color-scheme:dark)");let theme=null;try{theme=localStorage.getItem("tema")}catch{}
+const apply=()=>{const d=theme?theme==="dark":sys.matches;document.documentElement.dataset.theme=d?"dark":"light";const b=document.getElementById("theme");if(b)b.textContent=d?"☀️":"🌙"};
+apply();sys.addEventListener("change",apply);
+</script>
 <style>
 :root{--ac:#fe4902;--ink:#333;--mut:#6b6b6b;--card:#ffffffe8;--line:#dbdbdb;--bg:#fdfeff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);min-height:100vh;color:var(--ink);font:15px/1.5 "Lucida Sans","Segoe UI",sans-serif}
@@ -103,12 +108,27 @@ summary:hover::before{background-image:url(images/folder-regular-lar.png)}detail
 #links{background:transparent;border:2px solid #ff9830}.pane li a:hover{background:#fff0df}
 .name,.name:visited{color:#ff9830;-webkit-text-fill-color:currentColor;text-decoration:none}.name:hover{color:#000;text-decoration:none}
 header.card,footer.card{background:linear-gradient(135deg,#ffffff73,#ffffff26);-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);border:1px solid #ffffffd9;box-shadow:0 8px 24px #04679a2e,inset 0 1px 0 #fff,inset 0 -1px 0 #ffffff80}
+.box.milling{overflow:hidden}.box.milling #tree{display:none}#miller{display:none}.box.milling #miller{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:10px;height:100%;overflow-x:auto;padding-top:4px}
+#miller>div{overflow-y:auto;border:1px solid var(--line);border-radius:10px;padding:6px}#miller h3{border:0;color:var(--mut);padding:0 8px}
+#miller a,#miller span,#miller .dir{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:1px solid transparent;border-radius:6px;background:none;padding:2px 8px;color:var(--ink)}
+#miller .dir::before,#miller a::before,#miller span::before{content:"";flex:none;width:16px;height:16px;background:url(images/file-icon.png) center/contain no-repeat;filter:grayscale(1) contrast(1.8)}
+#miller .dir::before{background-image:url(images/folder-regular.png)}#miller a:hover::before{background-image:url(images/file-icon-lar.png);filter:none}#miller .dir:hover::before,#miller .dir.on::before{background-image:url(images/folder-regular-lar.png);filter:none}
+#miller a:hover,#miller .dir:hover{color:#fe4902}#miller .dir.on{border-color:#0dd1f2;background:#0dd1f21a;box-shadow:0 0 8px #0dd1f266}#miller a.sel{border-color:#ff9830}
+.tools>button:disabled{opacity:.4;cursor:default}
+#theme{position:fixed;left:14px;bottom:14px;z-index:5;width:46px;height:46px;padding:0;border-radius:50%;font-size:20px;background:#fff;box-shadow:0 4px 12px #0004}
+html[data-theme=dark]{--ink:#e6edf3;--mut:#9aa8b6;--card:#171f28ee;--line:#2e3a47;--bg:#0e141b;color-scheme:dark}
+html[data-theme=dark] body::before{background:radial-gradient(#ffffff14 1px,transparent 1.5px) 0 0/22px 22px,radial-gradient(70vmax at 0% 30%,#0dd1f22b,transparent 70%),radial-gradient(60vmax at 100% 0%,#ff983022,transparent 65%),linear-gradient(170deg,#0e141b,#0f2334)}
+html[data-theme=dark] header.card,html[data-theme=dark] footer.card{background:linear-gradient(135deg,#ffffff1f,#ffffff0a);border-color:#ffffff2e;box-shadow:0 8px 24px #0008,inset 0 1px 0 #ffffff26}
+html[data-theme=dark] .tools>button,html[data-theme=dark] .view,html[data-theme=dark] .search #q,html[data-theme=dark] #theme{background-color:#232e39;color:var(--ink)}
+html[data-theme=dark] .name:hover{color:#fff}html[data-theme=dark] #tree ul li::before,html[data-theme=dark] #tree ul li::after{border-color:#8494a4}html[data-theme=dark] #tree ul li:has(>a:hover,>details>summary:hover)::after{border-color:#ff9830}
+html[data-theme=dark] summary:not(:hover)::before,html[data-theme=dark] #miller .dir:not(:hover,.on)::before{filter:invert(1)}html[data-theme=dark] #tree li>a:not(:hover)::before,html[data-theme=dark] #tree li>span::before,html[data-theme=dark] #miller a:not(:hover)::before,html[data-theme=dark] #miller span::before{filter:grayscale(1) invert(1) brightness(1.2)}
+html[data-theme=dark] #tree a.sel,html[data-theme=dark] .pane li a:hover,html[data-theme=dark] summary:hover,html[data-theme=dark] #tree li>a:hover{background:#ff983026}html[data-theme=dark] summary small{background:#2a3642;color:#ffb27d}html[data-theme=dark] h3{color:#ffa45c}
 </style>
 </head>
 <body><div class="wrap">
 <header class="card"><h1><svg class="logo" viewBox="218 214 590 590" aria-hidden="true"><circle class="head" cx="514" cy="306" r="85" fill="#0dd1f2"/><path class="arm" fill="#0dd1f2" d="M258 419h205v95H258z"/><path class="body" fill="#ff9830" d="M462 419h306v94H564v284H258v-95h204z"/><path class="data" pathLength="100" d="M285 749H513V466H740"/><circle class="ping" cx="514" cy="306" r="85"/><circle class="ping p2" cx="514" cy="306" r="85"/></svg><a class="name" href="" title="Recarregar a página">ITSuporte</a></h1></header>
 <section class="card"><nav id="tabs" role="tablist"></nav><div id="links">A carregar…</div></section>
-<section class="card"><div class="tools"><span class="search"><input id="q" type="text" placeholder=" " autocomplete="off" aria-label="Pesquisar ferramentas"><button id="clear" title="Limpar" aria-label="Limpar pesquisa">×</button></span><button id="open" title="Abrir tudo" aria-label="Abrir tudo">+</button><button id="close" title="Fechar tudo" aria-label="Fechar tudo">−</button><div class="view"><svg viewBox="0 0 24 24"><path d="M2 9h7v6H2zm13-7h7v6h-7zm0 14h7v6h-7zM9 11h2V4h4v2h-2v12h2v2h-4v-7H9z"/></svg><button id="mode" role="switch" aria-checked="false" aria-label="Vista em colunas"></button><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 3h5v18H4zm11 0h5v18h-5z"/></svg></div></div><div class="box"><ul id="tree"><li>A carregar…</li></ul></div></section>
+<section class="card"><div class="tools"><span class="search"><input id="q" type="text" placeholder=" " autocomplete="off" aria-label="Pesquisar ferramentas"><button id="clear" title="Limpar" aria-label="Limpar pesquisa">×</button></span><button id="open" title="Abrir tudo" aria-label="Abrir tudo">+</button><button id="close" title="Fechar tudo" aria-label="Fechar tudo">−</button><div class="view"><svg viewBox="0 0 24 24"><path d="M2 9h7v6H2zm13-7h7v6h-7zm0 14h7v6h-7zM9 11h2V4h4v2h-2v12h2v2h-4v-7H9z"/></svg><button id="mode" role="switch" aria-checked="false" aria-label="Vista em colunas"></button><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 3h5v18H4zm11 0h5v18h-5z"/></svg></div></div><div class="box"><div id="miller"></div><ul id="tree"><li>A carregar…</li></ul></div></section>
 <footer class="card"><p class="mirrors"><a href="https://itsuporte.web.app/" title="https://itsuporte.web.app/"><span aria-hidden="true">🔥</span> web.app</a><a href="https://itsuporte.altervista.org/" title="https://itsuporte.altervista.org/"><span aria-hidden="true">⛰️</span> Altervista</a><a href="https://itsuporte.fly.dev/" title="https://itsuporte.fly.dev/"><span aria-hidden="true">🎈</span> Fly.io</a><a href="https://itsuporte.pages.dev/" title="https://itsuporte.pages.dev/"><span aria-hidden="true">☁️</span> pages.dev</a></p><div class="row"><span id="upd"></span><span>ITSuporte 2015-2026 Made with <img src="images/heart.png" alt="com amor" title="Amor"> in <img src="images/bpor.ico" alt="Portugal" title="Portugal"></span><span id="info"></span></div></footer>
 </div>
 <script>
@@ -165,7 +185,7 @@ async function tree(){
 }
 let saved;
 let sel;
-const hits=()=>[...document.querySelectorAll("#tree a")].filter(x=>!x.closest("li[hidden]")&&x.checkVisibility());
+const hits=()=>[...document.querySelectorAll($(".box.milling")?"#miller a":"#tree a")].filter(x=>!x.closest("li[hidden]")&&x.checkVisibility());
 function pick(a){sel?.classList.remove("sel");sel=a;if(a){a.classList.add("sel");a.scrollIntoView({block:"nearest"})}}
 function mark(q){
   if(!window.Highlight)return;
@@ -174,6 +194,27 @@ function mark(q){
     const t=e.firstChild,i=t?.nodeType===3?t.data.toLowerCase().indexOf(q):-1;
     if(i<0)return;const r=new Range();r.setStart(t,i);r.setEnd(t,i+q.length);h.add(r)});
   CSS.highlights.set("q",h);
+}
+let path=[];
+function miller(){
+  const m=$("#miller"),tops=[...m.children].map(c=>c.scrollTop);m.textContent="";
+  if(!$(".box.milling"))return;
+  let list=[...$("#tree").children];
+  for(let n=0;list.length;n++){
+    const items=list.filter(li=>!li.hidden),col=el("div");col.append(el("h3","Nível "+(n+1)));m.append(col);
+    let open=items.includes(path[n])?path[n]:null;
+    if(!open&&$("#q").value.trim())open=items.find(li=>li.querySelector(":scope>details"));
+    for(const li of items){
+      const d=li.querySelector(":scope>details");let x;
+      if(d){x=el("button",d.firstChild.firstChild.textContent);x.className="dir"+(li===open?" on":"");x.onclick=()=>{path=path.slice(0,n);path[n]=li;miller()}}
+      else{const a=li.firstChild;x=a.cloneNode(true);x.classList.remove("sel");x.onclick=a.onclick}
+      col.append(x);
+    }
+    if(!items.length)col.append(el("p","Sem resultados."));
+    col.scrollTop=tops[n]||0;
+    list=open?[...open.querySelector(":scope>details>ul").children]:[];
+  }
+  if(m.children.length>(tops.length||1))m.scrollLeft=m.scrollWidth;
 }
 function filter(){
   const q=$("#q").value.trim().toLowerCase(),all=[...document.querySelectorAll("#tree details")];
@@ -190,7 +231,7 @@ function filter(){
     document.querySelectorAll("#tree>li").forEach(li=>walk(li));
   }else{saved?.forEach((o,d)=>d.open=o);saved=null}
   all.forEach(d=>{const n=d.querySelector(":scope>summary>small");if(n)n.textContent=[...d.querySelectorAll("a")].filter(x=>!x.closest("li[hidden]")).length});
-  mark(q);pick(q?hits()[0]:null);
+  mark(q);miller();pick(q?hits()[0]:null);
 }
 $("#q").onkeydown=e=>{
   if(e.key==="Escape"){e.preventDefault();$("#q").value="";filter();return}
@@ -200,7 +241,7 @@ $("#q").onkeydown=e=>{
 };
 $("#q").oninput=filter;
 $("#clear").onclick=()=>{$("#q").value="";filter();$("#q").focus()};
-const setMode=c=>{$("#mode").setAttribute("aria-checked",c);$("#tree").classList.toggle("colunas",c)};
+const setMode=c=>{$("#mode").setAttribute("aria-checked",c);$(".box").classList.toggle("milling",c);$("#open").disabled=$("#close").disabled=c;miller();pick(null)};
 $("#mode").onclick=()=>{const c=$("#mode").getAttribute("aria-checked")!=="true";setMode(c);try{localStorage.setItem("colunas",c?1:0)}catch{}};
 try{setMode(localStorage.getItem("colunas")==="1")}catch{}
 const fade=()=>{const h=$("header"),o=Math.max(0,1-scrollY/110);h.style.opacity=o;h.style.visibility=o?"visible":"hidden"};
@@ -216,6 +257,11 @@ const chip=(icon,text,label)=>{const e=el("span",`${icon} ${text}`);e.title=labe
 $("#info").append(chip("🌐",br,"Browser"),chip("💻",os,"Sistema operativo"));
 get("https://ipinfo.io/ip","text").then(ip=>$("#info").append(chip("📍",ip.trim(),"IP público"))).catch(()=>{});
 $(".name").onclick=e=>{e.preventDefault();try{localStorage.removeItem("colunas")}catch{}history.scrollRestoration="manual";scrollTo(0,0);location.reload()};
+</script>
+<button id="theme" title="Modo claro / escuro" aria-label="Alternar modo claro e escuro"></button>
+<script>
+apply();
+document.getElementById("theme").onclick=()=>{const next=document.documentElement.dataset.theme==="dark"?"light":"dark";theme=next===(sys.matches?"dark":"light")?null:next;try{theme?localStorage.setItem("tema",theme):localStorage.removeItem("tema")}catch{}apply()};
 </script>
 </body>
 </html>
