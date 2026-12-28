@@ -123,6 +123,11 @@ html[data-theme=dark] .tools>button,html[data-theme=dark] .view,html[data-theme=
 html[data-theme=dark] .name:hover{color:#fff}html[data-theme=dark] #tree ul li::before,html[data-theme=dark] #tree ul li::after{border-color:#8494a4}html[data-theme=dark] #tree ul li:has(>a:hover,>details>summary:hover)::after{border-color:#ff9830}
 html[data-theme=dark] summary:not(:hover)::before,html[data-theme=dark] #miller .dir:not(:hover,.on)::before{filter:invert(1)}html[data-theme=dark] #tree li>a:not(:hover)::before,html[data-theme=dark] #tree li>span::before,html[data-theme=dark] #miller a:not(:hover)::before,html[data-theme=dark] #miller span::before{filter:grayscale(1) invert(1) brightness(1.2)}
 html[data-theme=dark] #tree a.sel,html[data-theme=dark] .pane li a:hover,html[data-theme=dark] summary:hover,html[data-theme=dark] #tree li>a:hover{background:#ff983026}html[data-theme=dark] summary small{background:#2a3642;color:#ffb27d}html[data-theme=dark] h3{color:#ffa45c}
+.wrap{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;height:100vh;height:100dvh}
+.wrap>*{flex:none}.wrap>section:nth-of-type(2){flex:1 1 0;display:flex;flex-direction:column;min-height:260px}.box{flex:1 1 0;height:auto;min-height:0}
+@media(max-height:760px){.wrap{padding:6px 10px}.card{margin-bottom:6px}header.card{height:50px}h1{font-size:22px}.logo{width:34px;height:34px}#links{min-height:100px}.pane li a,.pane li>span{padding:0 4px}footer.card{padding:4px 10px}footer .row{margin-top:2px;padding-top:2px}}
+@media(max-width:860px),(max-height:560px){.wrap{height:auto}.wrap>section:nth-of-type(2){flex:none}.box{flex:none;height:60vh;min-height:260px}#links{min-height:0}#theme{width:38px;height:38px;left:8px;bottom:8px;font-size:16px}body{padding-bottom:48px}}
+@media(max-width:560px){h1{font-size:21px}.pane>div,.pane>div:has(li:nth-child(3)){flex:1 1 100%}.tools>.search{flex:1 1 100%}#miller{grid-auto-columns:82%}}
 </style>
 </head>
 <body><div class="wrap">
